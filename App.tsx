@@ -3,7 +3,8 @@ import { Layout } from './components/Layout';
 import { Card, Button, StatusBadge, UrgencyBadge } from './components/UI';
 import { MapPin, Bell, AlertTriangle, Camera, PenTool, CheckCircle, ChevronRight, X, Loader2, Search, Navigation, Calculator, Fan, Lightbulb, Droplets, HelpCircle, ImagePlus, Trash2, Info } from 'lucide-react';
 import { WorkOrder, OrderStatus, UrgencyLevel, AnalysisResult } from './types';
-import { analyzeRepairImage } from './services/geminiService';
+// import { analyzeRepairImage } from './services/geminiService';
+
 
 // Mock Data
 const MOCK_ORDERS: WorkOrder[] = [
@@ -81,8 +82,8 @@ const App: React.FC = () => {
   const handleAnalyze = async (image: string) => {
     setIsAnalyzing(true);
     try {
-      const result = await analyzeRepairImage(image);
-      setAnalysisResult(result);
+      // const result = await analyzeRepairImage(image);
+      // setAnalysisResult(result);
     } catch (e) {
       console.error(e);
     } finally {
@@ -582,7 +583,6 @@ const App: React.FC = () => {
       {activeTab === 'settings' && (
         <div className="flex items-center justify-center h-full text-slate-400">Settings Placeholder</div>
       )}
-      
       <SmartRepairModal />
       <ManualFormModal />
       <LocationPickerModal />
